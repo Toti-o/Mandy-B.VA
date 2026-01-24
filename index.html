@@ -3,32 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mandi B. Virtual Assistant | 3D Animated Portfolio | From Chaos to Calm</title>
-    <meta name="description" content="Immersive 3D animated portfolio of Mandi B., a professional virtual assistant. Experience administrative support, transcription, and proofreading services in an engaging digital space.">
-
+    <title>Mandi B. Virtual Assistant | From Chaos to Calm</title>
+    <meta name="description" content="Professional virtual assistant services with a touch of southern charm. Let me handle the busywork so you can focus on what matters.">
+    
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
     
-    <!-- Font Awesome for Icons -->
+    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- Three.js and GLSL for 3D Effects -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Light Wood Texture for Rustic Vibe (Free, from Unsplash) -->
+    <link rel="preload" as="image" href="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80">
     
     <style>
         :root {
-            --primary-glow: #8A9A5B;
-            --primary-dark: #6B7A4A;
-            --accent: #FF6B8B;
-            --dark-bg: #0A0A0F;
-            --card-bg: rgba(20, 20, 30, 0.7);
-            --text-light: #F0F0F0;
-            --text-gray: #B0B0C0;
-            
-            --shadow-glow: 0 0 20px rgba(138, 154, 91, 0.3);
-            --transition-smooth: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            /* Bright Rustic Color Palette */
+            --primary: #C05228;      /* Terracotta */
+            --primary-light: #EA8A3E;/* Warm Orange */
+            --accent: #FFCD76;       /* Soft Yellow */
+            --cream: #F3E4D7;        /* Cream Background */
+            --brown-dark: #5B3A19;   /* Dark Brown Text */
+            --brown-light: #A78B6F;  /* Light Brown */
+            --white: #FFF;
+            --shadow: 0 8px 30px rgba(192, 82, 40, 0.08);
+            --transition: all 0.4s ease;
         }
         
         * {
@@ -39,35 +39,36 @@
         
         html {
             scroll-behavior: smooth;
-            font-size: 16px;
         }
         
         body {
             font-family: 'Inter', sans-serif;
-            background-color: var(--dark-bg);
-            color: var(--text-light);
-            overflow-x: hidden;
+            background-color: var(--cream);
+            color: var(--brown-dark);
             line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            background-image: url('https://images.pexels.com/photos/5022309/pexels-photo-5022309.jpeg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-blend-mode: overlay;
+            background-color: rgba(243, 228, 215, 0.92);
         }
         
         h1, h2, h3, h4 {
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: 'Playfair Display', serif;
             font-weight: 600;
             line-height: 1.2;
+            color: var(--brown-dark);
         }
         
         h1 {
-            font-size: clamp(3rem, 6vw, 4.5rem);
-            background: linear-gradient(135deg, var(--text-light) 0%, var(--primary-glow) 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+            font-size: clamp(2.8rem, 5vw, 4rem);
+            margin-bottom: 1.5rem;
         }
         
         h2 {
             font-size: clamp(2.2rem, 4vw, 3rem);
-            margin-bottom: 2rem;
+            margin-bottom: 3rem;
             position: relative;
             display: inline-block;
         }
@@ -75,11 +76,11 @@
         h2::after {
             content: '';
             position: absolute;
-            bottom: -10px;
+            bottom: -12px;
             left: 0;
-            width: 60px;
+            width: 70px;
             height: 3px;
-            background: var(--primary-glow);
+            background: var(--primary);
         }
         
         .container {
@@ -90,70 +91,20 @@
         }
         
         section {
-            padding: 100px 0;
-            position: relative;
+            padding: 80px 0;
         }
         
-        /* 3D Canvas Background */
-        #threejs-background {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            opacity: 0.6;
-        }
-        
-        /* Side Menu Bar - Fixed */
-        .side-menu {
-            position: fixed;
-            left: 30px;
-            top: 50%;
-            transform: translateY(-50%);
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            z-index: 1000;
-        }
-        
-        .side-menu a {
-            width: 50px;
-            height: 50px;
-            background: var(--card-bg);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-gray);
-            text-decoration: none;
-            transition: var(--transition-smooth);
-            border: 1px solid rgba(138, 154, 91, 0.1);
-            backdrop-filter: blur(10px);
-        }
-        
-        .side-menu a:hover {
-            transform: translateX(5px);
-            color: var(--primary-glow);
-            border-color: rgba(138, 154, 91, 0.3);
-        }
-        
-        .side-menu a.active {
-            color: var(--primary-glow);
-            border-color: var(--primary-glow);
-        }
-        
-        /* Navigation */
+        /* ===== NAVBAR ===== */
         .navbar {
             position: fixed;
             top: 0;
             width: 100%;
             z-index: 1000;
-            padding: 25px 0;
-            background: rgba(10, 10, 15, 0.9);
+            background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(138, 154, 91, 0.1);
-            transition: var(--transition-smooth);
+            border-bottom: 1px solid rgba(192, 82, 40, 0.1);
+            padding: 15px 0;
+            transition: var(--transition);
         }
         
         .nav-container {
@@ -162,29 +113,9 @@
             align-items: center;
         }
         
-        .logo {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--text-light);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .logo-glow {
-            width: 8px;
-            height: 8px;
-            background: var(--primary-glow);
-            border-radius: 50%;
-            box-shadow: var(--shadow-glow);
-            animation: pulse 2s infinite;
-        }
-        
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
+        .logo-img {
+            height: 50px; /* Adjust based on your logo's proportions */
+            width: auto;
         }
         
         .nav-links {
@@ -194,10 +125,10 @@
         }
         
         .nav-links a {
-            color: var(--text-gray);
+            color: var(--brown-dark);
             text-decoration: none;
             font-weight: 500;
-            transition: var(--transition-smooth);
+            transition: var(--transition);
             position: relative;
             padding: 5px 0;
         }
@@ -209,19 +140,19 @@
             left: 0;
             width: 0;
             height: 2px;
-            background: var(--primary-glow);
-            transition: var(--transition-smooth);
+            background: var(--primary);
+            transition: var(--transition);
         }
         
         .nav-links a:hover {
-            color: var(--text-light);
+            color: var(--primary);
         }
         
         .nav-links a:hover::after {
             width: 100%;
         }
         
-        /* Hero Section with Image */
+        /* ===== HERO / ABOUT ME ===== */
         .hero {
             min-height: 100vh;
             display: flex;
@@ -249,45 +180,77 @@
             z-index: 2;
         }
         
-        .hero-image-container {
-            position: relative;
-            z-index: 2;
-            text-align: center;
-        }
-        
-        .hero-image {
-            width: 100%;
-            max-width: 400px;
-            border-radius: 20px;
-            box-shadow: var(--shadow-glow);
-            border: 3px solid rgba(138, 154, 91, 0.2);
-            transition: var(--transition-smooth);
-        }
-        
-        .hero-image:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(138, 154, 91, 0.4);
-        }
-        
         .hero-badge {
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            background: rgba(138, 154, 91, 0.1);
-            color: var(--primary-glow);
+            background: rgba(192, 82, 40, 0.1);
+            color: var(--primary);
             padding: 10px 20px;
             border-radius: 50px;
             font-size: 0.9rem;
             margin-bottom: 30px;
-            border: 1px solid rgba(138, 154, 91, 0.3);
-            backdrop-filter: blur(10px);
+            border: 1px solid rgba(192, 82, 40, 0.2);
         }
         
         .hero-subtitle {
             font-size: 1.2rem;
-            color: var(--text-gray);
+            color: var(--brown-light);
             margin: 30px 0;
             line-height: 1.8;
+        }
+        
+        .hero-image {
+            width: 100%;
+            max-width: 450px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 5px solid var(--white);
+            transition: var(--transition);
+        }
+        
+        .hero-image:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(192, 82, 40, 0.15);
+        }
+        
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(192, 82, 40, 0.3);
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(192, 82, 40, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(192, 82, 40, 0.05);
+            transform: translateY(-3px);
         }
         
         .hero-cta {
@@ -296,95 +259,7 @@
             margin-top: 40px;
         }
         
-        /* Buttons with Glow Effect */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            padding: 18px 36px;
-            border-radius: 12px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: var(--transition-smooth);
-            position: relative;
-            overflow: hidden;
-            border: none;
-            cursor: pointer;
-            font-size: 1rem;
-        }
-        
-        .btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-            transition: 0.5s;
-        }
-        
-        .btn:hover::before {
-            left: 100%;
-        }
-        
-        .btn-primary {
-            background: var(--primary-glow);
-            color: white;
-            box-shadow: var(--shadow-glow);
-        }
-        
-        .btn-primary:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(138, 154, 91, 0.4);
-        }
-        
-        .btn-secondary {
-            background: transparent;
-            color: var(--text-light);
-            border: 2px solid rgba(138, 154, 91, 0.5);
-        }
-        
-        .btn-secondary:hover {
-            background: rgba(138, 154, 91, 0.1);
-            border-color: var(--primary-glow);
-            transform: translateY(-5px);
-        }
-        
-        /* 3D Floating Elements */
-        .floating-element {
-            position: absolute;
-            width: 300px;
-            height: 300px;
-            border-radius: 50%;
-            background: radial-gradient(circle at center, rgba(138, 154, 91, 0.1) 0%, transparent 70%);
-            filter: blur(40px);
-            z-index: 1;
-            animation: float 20s infinite ease-in-out;
-        }
-        
-        .floating-element:nth-child(1) {
-            top: 20%;
-            right: 10%;
-            width: 400px;
-            height: 400px;
-            animation-delay: 0s;
-        }
-        
-        .floating-element:nth-child(2) {
-            bottom: 30%;
-            left: 5%;
-            width: 250px;
-            height: 250px;
-            animation-delay: -5s;
-        }
-        
-        @keyframes float {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-20px) rotate(180deg); }
-        }
-        
-        /* Service Cards with 3D Tilt Effect */
+        /* ===== SERVICES ===== */
         .services-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -393,52 +268,54 @@
         }
         
         .service-card {
-            background: var(--card-bg);
+            background: var(--white);
             border-radius: 20px;
             padding: 40px 30px;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(138, 154, 91, 0.1);
-            transition: var(--transition-smooth);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .service-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(45deg, transparent, rgba(138, 154, 91, 0.05), transparent);
-            transform: translateX(-100%);
-            transition: transform 0.6s;
-        }
-        
-        .service-card:hover::before {
-            transform: translateX(100%);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(192, 82, 40, 0.1);
+            text-align: center;
         }
         
         .service-card:hover {
-            transform: translateY(-10px) scale(1.02);
-            border-color: rgba(138, 154, 91, 0.3);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(192, 82, 40, 0.1);
+            border-color: rgba(192, 82, 40, 0.3);
         }
         
         .service-icon {
             width: 70px;
             height: 70px;
-            background: rgba(138, 154, 91, 0.1);
-            border-radius: 15px;
+            background: rgba(192, 82, 40, 0.1);
+            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 25px;
+            margin: 0 auto 25px;
             font-size: 1.8rem;
-            color: var(--primary-glow);
+            color: var(--primary);
         }
         
-        /* Package Cards with Interactive Pricing */
+        .service-card ul {
+            list-style: none;
+            margin-top: 20px;
+            text-align: left;
+        }
+        
+        .service-card li {
+            margin-bottom: 10px;
+            color: var(--brown-light);
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .service-card li i {
+            color: var(--primary);
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+        
+        /* ===== PACKAGES ===== */
         .packages-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -447,23 +324,24 @@
         }
         
         .package-card {
-            background: var(--card-bg);
+            background: var(--white);
             border-radius: 20px;
             padding: 40px 30px;
-            border: 1px solid rgba(138, 154, 91, 0.1);
-            transition: var(--transition-smooth);
+            border: 2px solid rgba(192, 82, 40, 0.1);
+            transition: var(--transition);
             position: relative;
+            text-align: center;
         }
         
         .package-card.featured {
-            border-color: var(--primary-glow);
-            box-shadow: var(--shadow-glow);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(192, 82, 40, 0.15);
             transform: scale(1.05);
         }
         
         .package-card:hover {
             transform: translateY(-10px);
-            border-color: var(--primary-glow);
+            border-color: var(--primary);
         }
         
         .package-card.featured:hover {
@@ -475,7 +353,7 @@
             top: -12px;
             left: 50%;
             transform: translateX(-50%);
-            background: var(--primary-glow);
+            background: var(--primary);
             color: white;
             padding: 6px 20px;
             border-radius: 50px;
@@ -486,40 +364,16 @@
         .package-price {
             font-size: 2.8rem;
             font-weight: 700;
-            color: var(--primary-glow);
+            color: var(--primary);
             margin: 20px 0;
         }
         
         .package-price span {
             font-size: 1rem;
-            color: var(--text-gray);
+            color: var(--brown-light);
         }
         
-        /* Animated Stats */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 30px;
-            margin: 60px 0;
-        }
-        
-        .stat-item {
-            text-align: center;
-            padding: 30px;
-            background: var(--card-bg);
-            border-radius: 15px;
-            border: 1px solid rgba(138, 154, 91, 0.1);
-        }
-        
-        .stat-number {
-            font-size: 3rem;
-            font-weight: 700;
-            color: var(--primary-glow);
-            display: block;
-            margin-bottom: 10px;
-        }
-        
-        /* Contact Form with Modern Inputs */
+        /* ===== CONTACT FORM (TALLY) ===== */
         .contact-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -527,48 +381,34 @@
             margin-top: 50px;
         }
         
-        .contact-form {
-            background: var(--card-bg);
-            padding: 40px;
+        @media (max-width: 992px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+        
+        .contact-form-container {
+            background: var(--white);
             border-radius: 20px;
-            border: 1px solid rgba(138, 154, 91, 0.1);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(192, 82, 40, 0.1);
         }
         
-        .form-group {
-            margin-bottom: 25px;
-        }
-        
-        .form-group label {
-            display: block;
-            margin-bottom: 10px;
-            color: var(--text-light);
-            font-weight: 500;
-        }
-        
-        .form-control {
+        /* Tally Form Embed Styling */
+        .tally-form {
             width: 100%;
-            padding: 15px 20px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
-            color: var(--text-light);
-            font-family: 'Inter', sans-serif;
-            font-size: 1rem;
-            transition: var(--transition-smooth);
+            border: none;
+            border-radius: 12px;
         }
         
-        .form-control:focus {
-            outline: none;
-            border-color: var(--primary-glow);
-            box-shadow: 0 0 0 2px rgba(138, 154, 91, 0.2);
-        }
-        
-        /* Footer */
+        /* ===== FOOTER ===== */
         .footer {
-            background: rgba(10, 10, 15, 0.95);
+            background: rgba(255, 255, 255, 0.95);
             padding: 60px 0 30px;
-            margin-top: 100px;
-            border-top: 1px solid rgba(138, 154, 91, 0.1);
+            margin-top: 80px;
+            border-top: 1px solid rgba(192, 82, 40, 0.1);
         }
         
         .footer-grid {
@@ -579,16 +419,17 @@
         }
         
         .footer-logo {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
             font-weight: 700;
-            color: var(--text-light);
+            color: var(--brown-dark);
             margin-bottom: 20px;
             display: block;
+            text-decoration: none;
         }
         
         .footer-tagline {
-            color: var(--text-gray);
+            color: var(--brown-light);
             margin-bottom: 30px;
         }
         
@@ -600,144 +441,44 @@
         .social-link {
             width: 40px;
             height: 40px;
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(192, 82, 40, 0.1);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--text-gray);
-            transition: var(--transition-smooth);
+            color: var(--primary);
+            transition: var(--transition);
             text-decoration: none;
         }
         
         .social-link:hover {
-            background: var(--primary-glow);
+            background: var(--primary);
             color: white;
             transform: translateY(-3px);
         }
         
         .footer-bottom {
             padding-top: 30px;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-top: 1px solid rgba(192, 82, 40, 0.1);
             text-align: center;
-            color: var(--text-gray);
+            color: var(--brown-light);
             font-size: 0.9rem;
         }
         
-        /* Scroll Animations */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease;
-        }
-        
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        
-        /* Mobile Menu */
-        .mobile-menu {
-            display: none;
-            position: fixed;
-            top: 0;
-            right: 0;
-            width: 300px;
-            height: 100vh;
-            background: rgba(10, 10, 15, 0.95);
-            backdrop-filter: blur(10px);
-            z-index: 2000;
-            padding: 80px 30px 30px;
-            transform: translateX(100%);
-            transition: transform 0.3s ease;
-            border-left: 1px solid rgba(138, 154, 91, 0.1);
-        }
-        
-        .mobile-menu.active {
-            transform: translateX(0);
-        }
-        
-        .mobile-menu-links {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-        
-        .mobile-menu-links a {
-            color: var(--text-light);
-            text-decoration: none;
-            font-size: 1.2rem;
-            padding: 10px 0;
-            display: block;
-            border-bottom: 1px solid rgba(138, 154, 91, 0.1);
-            transition: var(--transition-smooth);
-        }
-        
-        .mobile-menu-links a:hover {
-            color: var(--primary-glow);
-            padding-left: 10px;
-        }
-        
-        .mobile-menu-btn {
-            display: none;
-            background: none;
-            border: none;
-            color: var(--text-light);
-            font-size: 1.5rem;
-            cursor: pointer;
-            z-index: 2001;
-        }
-        
-        .mobile-menu-close {
-            position: absolute;
-            top: 30px;
-            right: 30px;
-            background: none;
-            border: none;
-            color: var(--text-light);
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-        
-        /* Responsive Design */
-        @media (max-width: 1200px) {
-            .side-menu {
-                left: 15px;
-            }
-            
-            .side-menu a {
-                width: 40px;
-                height: 40px;
-                font-size: 0.9rem;
-            }
-        }
-        
+        /* ===== RESPONSIVE DESIGN ===== */
         @media (max-width: 992px) {
-            .contact-grid {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-            
             .footer-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
-            
             .packages-grid,
             .services-grid {
                 grid-template-columns: 1fr;
             }
-            
             .package-card.featured {
                 transform: none;
             }
-            
             .package-card.featured:hover {
                 transform: translateY(-10px);
-            }
-            
-            .side-menu {
-                display: none;
             }
         }
         
@@ -745,24 +486,19 @@
             .nav-links {
                 display: none;
             }
-            
             .mobile-menu-btn {
                 display: block;
             }
-            
             .hero-cta {
                 flex-direction: column;
             }
-            
             .hero-cta .btn {
                 width: 100%;
                 justify-content: center;
             }
-            
             .footer-grid {
                 grid-template-columns: 1fr;
             }
-            
             section {
                 padding: 60px 0;
             }
@@ -772,147 +508,83 @@
             h1 {
                 font-size: 2.5rem;
             }
-            
             h2 {
                 font-size: 2rem;
             }
-            
             .service-card,
             .package-card,
-            .contact-form {
+            .contact-form-container {
                 padding: 30px 20px;
             }
-            
-            .form-control {
-                padding: 12px 15px;
-            }
-            
-            .mobile-menu {
-                width: 100%;
-            }
         }
+        
+        /* ===== UTILITY CLASSES ===== */
+        .text-center { text-align: center; }
+        .mt-4 { margin-top: 40px; }
+        .mb-4 { margin-bottom: 40px; }
     </style>
 </head>
 <body>
-    <!-- 3D Background Canvas -->
-    <div id="threejs-background"></div>
-    
-    <!-- Floating Elements -->
-    <div class="floating-element"></div>
-    <div class="floating-element"></div>
-    
-    <!-- Side Menu Bar -->
-    <div class="side-menu">
-        <a href="#home" class="active" title="Home">
-            <i class="fas fa-home"></i>
-        </a>
-        <a href="#services" title="Services">
-            <i class="fas fa-concierge-bell"></i>
-        </a>
-        <a href="#packages" title="Packages">
-            <i class="fas fa-box-open"></i>
-        </a>
-        <a href="#contact" title="Contact">
-            <i class="fas fa-envelope"></i>
-        </a>
-        <a href="tel:+18175844247" title="Call (817) 584-4247">
-            <i class="fas fa-phone"></i>
-        </a>
-    </div>
-    
     <!-- Navigation -->
     <nav class="navbar">
         <div class="container nav-container">
-            <a href="#" class="logo">
-                <span class="logo-glow"></span>
-                <span>Mandi B. VA</span>
+            <!-- Your Logo -->
+            <a href="#home" class="logo">
+                <img src="logo2.jpeg" alt="Mandi B. Virtual Assistant" class="logo-img">
             </a>
             
             <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
+                <li><a href="#home">About Me</a></li>
                 <li><a href="#services">Services</a></li>
                 <li><a href="#packages">Packages</a></li>
                 <li><a href="#contact">Contact</a></li>
-                <li><a href="#contact" class="btn btn-secondary">Book a Call</a></li>
+                <li><a href="#contact" class="btn btn-primary">Book a Call</a></li>
             </ul>
             
-            <button class="mobile-menu-btn" aria-label="Menu">
+            <!-- Mobile Menu Button (Hidden by default) -->
+            <button class="mobile-menu-btn" aria-label="Menu" id="mobileMenuBtn" style="display: none;">
                 <i class="fas fa-bars"></i>
             </button>
         </div>
     </nav>
     
-    <!-- Mobile Menu -->
-    <div class="mobile-menu" id="mobileMenu">
-        <button class="mobile-menu-close" aria-label="Close menu">
-            <i class="fas fa-times"></i>
-        </button>
-        <ul class="mobile-menu-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#packages">Packages</a></li>
-            <li><a href="#contact">Contact</a></li>
-            <li><a href="#contact" class="btn btn-secondary" style="margin-top: 20px;">Book a Call</a></li>
-        </ul>
-    </div>
-    
-    <!-- Hero Section -->
+    <!-- Hero / About Me Section -->
     <section class="hero" id="home">
         <div class="container">
             <div class="hero-grid">
-                <div class="hero-content reveal">
+                <div class="hero-content">
                     <div class="hero-badge">
                         <i class="fas fa-map-marker-alt"></i>
                         <span>Alvarado, Texas</span>
                     </div>
                     
-                    <h1>From Chaos<br><span style="color: var(--primary-glow)">to Calm</span></h1>
+                    <h1>Hi, I'm Mandi.<br>Your Virtual Assistant.</h1>
                     
                     <p class="hero-subtitle">
-                        Helping busy professionals reclaim their time and peace of mind. I bring southern charm, genuine care, and reliable support to everything I do because around here, it's not just about getting the job done, it's about doing it with heart.
+                        With a dash of southern charm and a whole lot of heart, I help busy professionals like you find calm in the chaos. My business is built on genuine care, reliable support, and the belief that getting the job done right means doing it with passion.
+                    </p>
+                    <p class="hero-subtitle">
+                        I specialize in taking the administrative weight off your shoulders so you can focus on what you do best, growing your business and enjoying your life.
                     </p>
                     
                     <div class="hero-cta">
                         <a href="#contact" class="btn btn-primary">
                             <i class="fas fa-calendar-alt"></i>
-                            Book Free Consultation
+                            Let's Work Together
                         </a>
                         <a href="#packages" class="btn btn-secondary">
-                            View Packages
+                            View My Packages
                         </a>
                     </div>
                 </div>
                 
-                <div class="hero-image-container reveal">
-                    <img src="mandy.jpg" alt="Mandi B. - Professional Virtual Assistant" class="hero-image">
+                <div class="hero-image-container">
+                    <!-- Your Photo -->
+                    <img src="mandy-profile.jpg" alt="Mandi Bailey - Virtual Assistant" class="hero-image">
                     <div style="margin-top: 20px;">
-                        <h3 style="color: var(--primary-glow); margin-bottom: 5px;">Mandi Bailey</h3>
-                        <p style="color: var(--text-gray);">Your Trusted Virtual Assistant</p>
+                        <h3 style="color: var(--primary); margin-bottom: 5px;">Mandi Bailey</h3>
+                        <p style="color: var(--brown-light);">Your Trusted Virtual Assistant</p>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Stats Section -->
-    <section>
-        <div class="container">
-            <div class="stats-grid">
-                <div class="stat-item reveal">
-                    <span class="stat-number" data-count="5">0</span>
-                    <span>Years Experience</span>
-                </div>
-                <div class="stat-item reveal">
-                    <span class="stat-number" data-count="150">0</span>
-                    <span>Projects Completed</span>
-                </div>
-                <div class="stat-item reveal">
-                    <span class="stat-number" data-count="99">0</span>
-                    <span>% Client Satisfaction</span>
-                </div>
-                <div class="stat-item reveal">
-                    <span class="stat-number" data-count="27">0</span>
-                    <span>Hours Saved Monthly</span>
                 </div>
             </div>
         </div>
@@ -921,46 +593,49 @@
     <!-- Services Section -->
     <section id="services">
         <div class="container">
-            <h2 class="reveal">How I Can Help</h2>
-            <p class="hero-subtitle reveal" style="max-width: 800px;">Professional services designed to give you back your time and focus on what truly matters in your business.</p>
+            <h2 class="text-center">How I Can Help</h2>
+            <p class="hero-subtitle text-center" style="max-width: 800px; margin: 0 auto 40px;">Professional services designed to give you back your time and focus on what truly matters.</p>
             
             <div class="services-grid">
-                <div class="service-card reveal">
+                <div class="service-card">
                     <div class="service-icon">
                         <i class="fas fa-calendar-check"></i>
                     </div>
                     <h3>Administrative Support</h3>
                     <p>Let me handle the busywork so you can focus on growth and strategy.</p>
-                    <ul style="list-style: none; margin-top: 20px;">
-                        <li style="margin-bottom: 10px; color: var(--text-gray);"><i class="fas fa-check" style="color: var(--primary-glow); margin-right: 10px;"></i> Appointment scheduling & reminders</li>
-                        <li style="margin-bottom: 10px; color: var(--text-gray);"><i class="fas fa-check" style="color: var(--primary-glow); margin-right: 10px;"></i> Email & inbox organization</li>
-                        <li style="color: var(--text-gray);"><i class="fas fa-check" style="color: var(--primary-glow); margin-right: 10px;"></i> Task tracking & follow-ups</li>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Appointment scheduling & reminders</li>
+                        <li><i class="fas fa-check"></i> Email & inbox organization</li>
+                        <li><i class="fas fa-check"></i> Task tracking & follow-ups</li>
+                        <li><i class="fas fa-check"></i> Client communication</li>
                     </ul>
                 </div>
                 
-                <div class="service-card reveal">
+                <div class="service-card">
                     <div class="service-icon">
                         <i class="fas fa-keyboard"></i>
                     </div>
                     <h3>Transcription Services</h3>
                     <p>Fast, precise, and confidential because your words matter.</p>
-                    <ul style="list-style: none; margin-top: 20px;">
-                        <li style="margin-bottom: 10px; color: var(--text-gray);"><i class="fas fa-check" style="color: var(--primary-glow); margin-right: 10px;"></i> Legal transcription</li>
-                        <li style="margin-bottom: 10px; color: var(--text-gray);"><i class="fas fa-check" style="color: var(--primary-glow); margin-right: 10px;"></i> Medical transcription</li>
-                        <li style="color: var(--text-gray);"><i class="fas fa-check" style="color: var(--primary-glow); margin-right: 10px;"></i> Business meeting notes</li>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Legal transcription</li>
+                        <li><i class="fas fa-check"></i> Medical transcription</li>
+                        <li><i class="fas fa-check"></i> Business meeting notes</li>
+                        <li><i class="fas fa-check"></i> Interview transcription</li>
                     </ul>
                 </div>
                 
-                <div class="service-card reveal">
+                <div class="service-card">
                     <div class="service-icon">
                         <i class="fas fa-spell-check"></i>
                     </div>
                     <h3>Proofreading & Documents</h3>
                     <p>Polished, professional documents that make you look your best.</p>
-                    <ul style="list-style: none; margin-top: 20px;">
-                        <li style="margin-bottom: 10px; color: var(--text-gray);"><i class="fas fa-check" style="color: var(--primary-glow); margin-right: 10px;"></i> Grammar & clarity check</li>
-                        <li style="margin-bottom: 10px; color: var(--text-gray);"><i class="fas fa-check" style="color: var(--primary-glow); margin-right: 10px;"></i> Document formatting</li>
-                        <li style="color: var(--text-gray);"><i class="fas fa-check" style="color: var(--primary-glow); margin-right: 10px;"></i> Report preparation</li>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Grammar & clarity check</li>
+                        <li><i class="fas fa-check"></i> Document formatting</li>
+                        <li><i class="fas fa-check"></i> Report preparation</li>
+                        <li><i class="fas fa-check"></i> Presentation polish</li>
                     </ul>
                 </div>
             </div>
@@ -970,22 +645,22 @@
     <!-- Packages Section -->
     <section id="packages">
         <div class="container">
-            <h2 class="reveal">Simple, Transparent Packages</h2>
-            <p class="hero-subtitle reveal" style="max-width: 800px;">Choose the level of support that fits your needs. All packages include my signature care and attention to detail.</p>
+            <h2 class="text-center">Simple, Transparent Packages</h2>
+            <p class="hero-subtitle text-center" style="max-width: 800px; margin: 0 auto 40px;">Choose the level of support that fits your needs. All packages include my signature care and attention to detail.</p>
             
             <div class="packages-grid">
-                <div class="package-card reveal">
+                <div class="package-card">
                     <div class="package-header">
                         <h3>"Just a Little Help"</h3>
                         <div class="package-price">$300<span>/month</span></div>
-                        <p style="color: var(--text-gray);">Up to 10 hours per month</p>
+                        <p style="color: var(--brown-light);">Up to 10 hours per month</p>
                     </div>
                     
                     <ul style="list-style: none; margin: 30px 0;">
-                        <li style="margin-bottom: 15px; color: var(--text-gray);"><i class="fas fa-check" style="color: var(--primary-glow); margin-right: 10px;"></i> Appointment scheduling</li>
-                        <li style="margin-bottom: 15px; color: var(--text-gray);"><i class="fas fa-check" style="color: var(--primary-glow); margin-right: 10px;"></i> Basic proofreading (2 hours)</li>
-                        <li style="margin-bottom: 15px; color: var(--text-gray);"><i class="fas fa-check" style="color: var(--primary-glow); margin-right: 10px;"></i> Calendar & inbox management</li>
-                        <li style="color: var(--text-gray);"><i class="fas fa-check" style="color: var(--primary-glow); margin-right: 10px;"></i> Weekly task review</li>
+                        <li style="margin-bottom: 15px; color: var(--brown-light);"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px;"></i> Appointment scheduling</li>
+                        <li style="margin-bottom: 15px; color: var(--brown-light);"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px;"></i> Basic proofreading (2 hours)</li>
+                        <li style="margin-bottom: 15px; color: var(--brown-light);"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px;"></i> Calendar & inbox management</li>
+                        <li style="color: var(--brown-light);"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px;"></i> Weekly task review</li>
                     </ul>
                     
                     <a href="#contact" class="btn btn-secondary" style="width: 100%; text-align: center;">
@@ -993,19 +668,19 @@
                     </a>
                 </div>
                 
-                <div class="package-card featured reveal">
+                <div class="package-card featured">
                     <div class="package-badge">Most Popular</div>
                     <div class="package-header">
                         <h3>"Keepin' It Organized"</h3>
                         <div class="package-price">$550<span>/month</span></div>
-                        <p style="color: var(--text-gray);">Up to 20 hours per month</p>
+                        <p style="color: var(--brown-light);">Up to 20 hours per month</p>
                     </div>
                     
                     <ul style="list-style: none; margin: 30px 0;">
-                        <li style="margin-bottom: 15px; color: var(--text-gray);"><i class="fas fa-check" style="color: var(--primary-glow); margin-right: 10px;"></i> Everything in Starter, plus:</li>
-                        <li style="margin-bottom: 15px; color: var(--text-gray);"><i class="fas fa-check" style="color: var(--primary-glow); margin-right: 10px;"></i> Client communication support</li>
-                        <li style="margin-bottom: 15px; color: var(--text-gray);"><i class="fas fa-check" style="color: var(--primary-glow); margin-right: 10px;"></i> Email organization & follow-ups</li>
-                        <li style="color: var(--text-gray);"><i class="fas fa-check" style="color: var(--primary-glow); margin-right: 10px;"></i> Light transcription support</li>
+                        <li style="margin-bottom: 15px; color: var(--brown-light);"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px;"></i> Everything in Starter, plus:</li>
+                        <li style="margin-bottom: 15px; color: var(--brown-light);"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px;"></i> Client communication support</li>
+                        <li style="margin-bottom: 15px; color: var(--brown-light);"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px;"></i> Email organization & follow-ups</li>
+                        <li style="color: var(--brown-light);"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px;"></i> Light transcription support</li>
                     </ul>
                     
                     <a href="#contact" class="btn btn-primary" style="width: 100%; text-align: center;">
@@ -1013,18 +688,18 @@
                     </a>
                 </div>
                 
-                <div class="package-card reveal">
+                <div class="package-card">
                     <div class="package-header">
                         <h3>"From Chaos to Calm"</h3>
                         <div class="package-price">$1,000<span>/month</span></div>
-                        <p style="color: var(--text-gray);">Up to 40 hours per month</p>
+                        <p style="color: var(--brown-light);">Up to 40 hours per month</p>
                     </div>
                     
                     <ul style="list-style: none; margin: 30px 0;">
-                        <li style="margin-bottom: 15px; color: var(--text-gray);"><i class="fas fa-check" style="color: var(--primary-glow); margin-right: 10px;"></i> Full administrative management</li>
-                        <li style="margin-bottom: 15px; color: var(--text-gray);"><i class="fas fa-check" style="color: var(--primary-glow); margin-right: 10px;"></i> Transcription services included</li>
-                        <li style="margin-bottom: 15px; color: var(--text-gray);"><i class="fas fa-check" style="color: var(--primary-glow); margin-right: 10px;"></i> Proofreading and document prep</li>
-                        <li style="color: var(--text-gray);"><i class="fas fa-check" style="color: var(--primary-glow); margin-right: 10px;"></i> Next-business-day turnaround</li>
+                        <li style="margin-bottom: 15px; color: var(--brown-light);"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px;"></i> Full administrative management</li>
+                        <li style="margin-bottom: 15px; color: var(--brown-light);"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px;"></i> Transcription services included</li>
+                        <li style="margin-bottom: 15px; color: var(--brown-light);"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px;"></i> Proofreading and document prep</li>
+                        <li style="color: var(--brown-light);"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px;"></i> Next-business-day turnaround</li>
                     </ul>
                     
                     <a href="#contact" class="btn btn-secondary" style="width: 100%; text-align: center;">
@@ -1038,91 +713,65 @@
     <!-- Contact Section -->
     <section id="contact">
         <div class="container">
+            <h2 class="text-center">Let's Find Your Calm</h2>
+            <p class="hero-subtitle text-center" style="max-width: 800px; margin: 0 auto 40px;">Ready to reclaim your time? Get in touch to schedule a free consultation.</p>
+            
             <div class="contact-grid">
                 <div class="contact-info">
-                    <h2 class="reveal">Let's Find Your Calm</h2>
-                    <p class="reveal" style="margin-bottom: 30px;">Ready to reclaim your time and focus on what truly matters? Let's chat about how we can work together.</p>
+                    <h3>Get in Touch</h3>
+                    <p style="margin-bottom: 30px;">I'd love to hear about your business and how I can help.</p>
                     
-                    <div class="contact-details reveal">
+                    <div class="contact-details">
                         <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 25px;">
-                            <div style="width: 50px; height: 50px; background: rgba(138, 154, 91, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                                <i class="fas fa-phone-alt" style="color: var(--primary-glow);"></i>
+                            <div style="width: 50px; height: 50px; background: rgba(192, 82, 40, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-phone-alt" style="color: var(--primary);"></i>
                             </div>
                             <div>
                                 <h4 style="margin-bottom: 5px;">Call Me</h4>
-                                <a href="tel:+18175844247" style="color: var(--primary-glow); text-decoration: none;">(817) 584-4247</a>
+                                <a href="tel:+18175844247" style="color: var(--primary); text-decoration: none; font-weight: 500;">(817) 584-4247</a>
                             </div>
                         </div>
                         
-                        <div style="display: flex; align-items: center; gap: 15px;">
-                            <div style="width: 50px; height: 50px; background: rgba(138, 154, 91, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                                <i class="fas fa-envelope" style="color: var(--primary-glow);"></i>
+                        <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 40px;">
+                            <div style="width: 50px; height: 50px; background: rgba(192, 82, 40, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-envelope" style="color: var(--primary);"></i>
                             </div>
                             <div>
                                 <h4 style="margin-bottom: 5px;">Email Me</h4>
-                                <a href="mailto:bailey.mt87@gmail.com" style="color: var(--primary-glow); text-decoration: none;">bailey.mt87@gmail.com</a>
+                                <a href="mailto:bailey.mt87@gmail.com" style="color: var(--primary); text-decoration: none; font-weight: 500;">bailey.mt87@gmail.com</a>
                             </div>
                         </div>
                     </div>
                     
-                    <div class="social-links reveal">
-                        <!-- Updated Social Links with provided URLs -->
+                    <h3>Follow Along</h3>
+                    <div class="social-links">
                         <a href="https://www.facebook.com/profile.php?id=61582084423003" class="social-link" aria-label="Facebook" target="_blank" rel="noopener">
                             <i class="fab fa-facebook-f"></i>
                         </a>
                         <a href="https://www.instagram.com/chiccamo87/" class="social-link" aria-label="Instagram" target="_blank" rel="noopener">
                             <i class="fab fa-instagram"></i>
                         </a>
-                        <a href="#" class="social-link" aria-label="LinkedIn">
+                        <a href="https://www.linkedin.com/in/countrycharmva/" class="social-link" aria-label="LinkedIn">
+
                             <i class="fab fa-linkedin-in"></i>
                         </a>
                     </div>
                 </div>
                 
-                <div class="contact-form reveal">
-                    <!-- Form configured to send to Mandi's email using Formspree -->
-                    <form id="contactForm" action="https://formspree.io/f/xyyrbqdr" method="POST">
-                        <div class="form-group">
-                            <label for="name">Your Name *</label>
-                            <input type="text" id="name" name="name" class="form-control" required>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="email">Email Address *</label>
-                            <input type="email" id="email" name="email" class="form-control" required>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="phone">Phone Number</label>
-                            <input type="tel" id="phone" name="phone" class="form-control">
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="package">Interested In *</label>
-                            <select id="package" name="package" class="form-control" required>
-                                <option value="" disabled selected>Select a package</option>
-                                <option value="Just a Little Help ($300/month)">"Just a Little Help" ($300/month)</option>
-                                <option value="Keepin' It Organized ($550/month)">"Keepin' It Organized" ($550/month)</option>
-                                <option value="From Chaos to Calm ($1000/month)">"From Chaos to Calm" ($1,000/month)</option>
-                                <option value="custom">Custom needs</option>
-                            </select>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="message">How Can I Help? *</label>
-                            <textarea id="message" name="message" class="form-control" rows="4" required placeholder="What's keeping you busy? How can I help bring more calm to your days?"></textarea>
-                        </div>
-                        
-                        <button type="submit" class="btn btn-primary" style="width: 100%;">
-                            <i class="fas fa-paper-plane"></i>
-                            Send Message & Schedule Chat
-                        </button>
-                        
-                        <!-- Hidden fields for Formspree configuration -->
-                        <input type="hidden" name="_subject" value="New Contact Form Submission from Mandi B. VA Website">
-                        <input type="hidden" name="_replyto" id="replyTo">
-                        <input type="text" name="_gotcha" style="display:none">
-                    </form>
+                <div class="contact-form-container">
+                    <!-- FREE TALLY FORM EMBED -->
+                    <iframe 
+                        src="https://tally.so/r/MeEJkM" 
+                        class="tally-form" 
+                        height="600" 
+                        frameborder="0" 
+                        marginheight="0" 
+                        marginwidth="0"
+                        title="Contact Mandi B. Virtual Assistant">
+                    </iframe>
+                    <p style="text-align: center; margin-top: 15px; color: var(--brown-light); font-size: 0.9rem;">
+                        <i class="fas fa-lock"></i> Your information is secure. Form powered by <a href="https://tally.so" target="_blank" style="color: var(--primary);">Tally</a>.
+                    </p>
                 </div>
             </div>
         </div>
@@ -1133,7 +782,7 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-about">
-                    <a href="#" class="footer-logo">Mandi B. Virtual Assistant</a>
+                    <a href="#home" class="footer-logo">Mandi B. Virtual Assistant</a>
                     <p class="footer-tagline">Southern charm meets smart solutions. Helping busy professionals find calm in the chaos.</p>
                     <div class="social-links" style="margin-top: 20px;">
                         <a href="https://www.facebook.com/profile.php?id=61582084423003" class="social-link" aria-label="Facebook" target="_blank" rel="noopener">
@@ -1151,279 +800,52 @@
                 <div class="footer-links">
                     <h4>Quick Links</h4>
                     <ul style="list-style: none;">
-                        <li><a href="#home" style="color: rgba(255,255,255,0.6); text-decoration: none;">Home</a></li>
-                        <li><a href="#services" style="color: rgba(255,255,255,0.6); text-decoration: none;">Services</a></li>
-                        <li><a href="#packages" style="color: rgba(255,255,255,0.6); text-decoration: none;">Packages</a></li>
-                        <li><a href="#contact" style="color: rgba(255,255,255,0.6); text-decoration: none;">Contact</a></li>
+                        <li><a href="#home" style="color: var(--brown-light); text-decoration: none;">About Me</a></li>
+                        <li><a href="#services" style="color: var(--brown-light); text-decoration: none;">Services</a></li>
+                        <li><a href="#packages" style="color: var(--brown-light); text-decoration: none;">Packages</a></li>
+                        <li><a href="#contact" style="color: var(--brown-light); text-decoration: none;">Contact</a></li>
                     </ul>
                 </div>
                 
                 <div class="footer-contact">
                     <h4>Contact</h4>
-                    <p><i class="fas fa-phone-alt" style="color: var(--primary-glow); margin-right: 10px;"></i> (817) 584-4247</p>
-                    <p><i class="fas fa-envelope" style="color: var(--primary-glow); margin-right: 10px;"></i> bailey.mt87@gmail.com</p>
-                    <p><i class="fas fa-map-marker-alt" style="color: var(--primary-glow); margin-right: 10px;"></i> Alvarado, Texas</p>
+                    <p><i class="fas fa-phone-alt" style="color: var(--primary); margin-right: 10px;"></i> (817) 584-4247</p>
+                    <p><i class="fas fa-envelope" style="color: var(--primary); margin-right: 10px;"></i> bailey.mt87@gmail.com</p>
+                    <p><i class="fas fa-map-marker-alt" style="color: var(--primary); margin-right: 10px;"></i> Alvarado, Texas</p>
                 </div>
             </div>
             
             <div class="footer-bottom">
                 <p>&copy; <span id="currentYear"></span> Mandi B. Virtual Assistant. All rights reserved.</p>
-                <p style="margin-top: 10px;">Website designed with care to reflect the heart behind the business.</p>
+                <p style="margin-top: 10px;"></p>
             </div>
         </div>
     </footer>
     
-    <!-- JavaScript for Interactive Effects -->
+    <!-- JavaScript -->
     <script>
-        // Initialize Three.js 3D Background
-        function initThreeJS() {
-            const scene = new THREE.Scene();
-            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-            
-            renderer.setSize(window.innerWidth, window.innerHeight);
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-            document.getElementById('threejs-background').appendChild(renderer.domElement);
-            
-            // Create floating particles
-            const particlesGeometry = new THREE.BufferGeometry();
-            const particlesCount = 500;
-            const posArray = new Float32Array(particlesCount * 3);
-            
-            for (let i = 0; i < particlesCount * 3; i++) {
-                posArray[i] = (Math.random() - 0.5) * 10;
-            }
-            
-            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-            
-            const particlesMaterial = new THREE.PointsMaterial({
-                size: 0.02,
-                color: new THREE.Color('#8A9A5B'),
-                transparent: true,
-                opacity: 0.5
-            });
-            
-            const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
-            scene.add(particlesMesh);
-            
-            camera.position.z = 2;
-            
-            // Animation
-            function animate() {
-                requestAnimationFrame(animate);
-                particlesMesh.rotation.x += 0.001;
-                particlesMesh.rotation.y += 0.001;
-                renderer.render(scene, camera);
-            }
-            
-            animate();
-            
-            // Handle window resize
-            window.addEventListener('resize', () => {
-                camera.aspect = window.innerWidth / window.innerHeight;
-                camera.updateProjectionMatrix();
-                renderer.setSize(window.innerWidth, window.innerHeight);
-            });
-        }
-        
-        // Initialize when page loads
-        window.addEventListener('load', initThreeJS);
-        
-        // Animated counter for stats
-        function animateCounter() {
-            const counters = document.querySelectorAll('.stat-number');
-            const speed = 200;
-            
-            counters.forEach(counter => {
-                const target = parseInt(counter.getAttribute('data-count'));
-                const increment = target / speed;
-                let current = 0;
-                
-                const updateCounter = () => {
-                    if (current < target) {
-                        current += increment;
-                        counter.innerText = Math.floor(current);
-                        setTimeout(updateCounter, 1);
-                    } else {
-                        counter.innerText = target;
-                    }
-                };
-                
-                updateCounter();
-            });
-        }
-        
-        // Scroll animations
-        function revealOnScroll() {
-            const reveals = document.querySelectorAll('.reveal');
-            
-            reveals.forEach(element => {
-                const windowHeight = window.innerHeight;
-                const elementTop = element.getBoundingClientRect().top;
-                const elementVisible = 150;
-                
-                if (elementTop < windowHeight - elementVisible) {
-                    element.classList.add('active');
-                    if (element.classList.contains('stat-item')) {
-                        // Only animate counters once
-                        if (!element.classList.contains('counted')) {
-                            element.classList.add('counted');
-                            animateCounter();
-                        }
-                    }
-                }
-            });
-        }
-        
-        // Update active side menu item on scroll
-        function updateActiveSideMenuItem() {
-            const sections = document.querySelectorAll('section[id]');
-            const sideMenuLinks = document.querySelectorAll('.side-menu a');
-            
-            let currentSection = '';
-            
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop - 100;
-                const sectionHeight = section.clientHeight;
-                if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
-                    currentSection = section.getAttribute('id');
-                }
-            });
-            
-            sideMenuLinks.forEach(link => {
-                link.classList.remove('active');
-                const href = link.getAttribute('href');
-                if (href === `#${currentSection}` || (href === '#home' && !currentSection)) {
-                    link.classList.add('active');
-                }
-            });
-        }
-        
-        // Mobile menu functionality
-        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobileMenu');
-        const mobileMenuClose = document.querySelector('.mobile-menu-close');
-        
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        });
-        
-        mobileMenuClose.addEventListener('click', () => {
-            mobileMenu.classList.remove('active');
-            document.body.style.overflow = '';
-        });
-        
-        // Close mobile menu when clicking on a link
-        document.querySelectorAll('.mobile-menu-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.remove('active');
-                document.body.style.overflow = '';
-            });
-        });
-        
         // Set current year in footer
         document.getElementById('currentYear').textContent = new Date().getFullYear();
-        
-        // Form submission with Formspree
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // Set reply-to field to match email input
-            const emailInput = document.getElementById('email');
-            const replyToField = document.getElementById('replyTo');
-            replyToField.value = emailInput.value;
-            
-            // Simple validation
-            const requiredFields = this.querySelectorAll('[required]');
-            let valid = true;
-            
-            requiredFields.forEach(field => {
-                if (!field.value.trim()) {
-                    valid = false;
-                    field.style.borderColor = 'var(--accent)';
-                } else {
-                    field.style.borderColor = '';
-                }
-            });
-            
-            if (valid) {
-                const submitBtn = this.querySelector('button[type="submit"]');
-                const originalText = submitBtn.innerHTML;
-                
-                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-                submitBtn.disabled = true;
-                
-                // Submit form data using Formspree
-                const formData = new FormData(this);
-                
-                fetch(this.action, {
-                    method: 'POST',
-                    body: formData,
-                    headers: {
-                        'Accept': 'application/json'
-                    }
-                })
-                .then(response => {
-                    if (response.ok) {
-                        submitBtn.innerHTML = '<i class="fas fa-check"></i> Sent Successfully!';
-                        submitBtn.style.backgroundColor = '#4CAF50';
-                        
-                        // Reset form after success
-                        setTimeout(() => {
-                            this.reset();
-                            submitBtn.innerHTML = originalText;
-                            submitBtn.style.backgroundColor = '';
-                            submitBtn.disabled = false;
-                        }, 3000);
-                    } else {
-                        throw new Error('Form submission failed');
-                    }
-                })
-                .catch(error => {
-                    console.error('Error:', error);
-                    submitBtn.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Error - Try Again';
-                    submitBtn.style.backgroundColor = '#f44336';
-                    
-                    setTimeout(() => {
-                        submitBtn.innerHTML = originalText;
-                        submitBtn.style.backgroundColor = '';
-                        submitBtn.disabled = false;
-                    }, 3000);
-                });
-            }
-        });
         
         // Smooth scrolling for anchor links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
                 e.preventDefault();
-                
                 const targetId = this.getAttribute('href');
                 if (targetId === '#') return;
-                
                 const targetElement = document.querySelector(targetId);
                 if (targetElement) {
                     window.scrollTo({
                         top: targetElement.offsetTop - 100,
                         behavior: 'smooth'
                     });
-                    
-                    // Update active side menu item
-                    updateActiveSideMenuItem();
                 }
             });
         });
         
-        // Initial call to check for elements in view
-        revealOnScroll();
-        updateActiveSideMenuItem();
-        
-        // Update active side menu on scroll
-        window.addEventListener('scroll', () => {
-            revealOnScroll();
-            updateActiveSideMenuItem();
-        });
+        // Simple form success message (for demonstration)
+        // In a real Tally form, success redirects are handled within Tally's settings.
+        console.log('Form is hosted externally via Tally. Manage submissions at tally.so.');
     </script>
 </body>
 </html>
