@@ -77,7 +77,8 @@
             content: '';
             position: absolute;
             bottom: -12px;
-            left: 0;
+            left: 50%;
+            transform: translateX(-50%);
             width: 70px;
             height: 3px;
             background: var(--primary);
@@ -463,7 +464,40 @@
             color: var(--brown-light);
         }
         
-        /* ===== CONTACT FORM (TALLY) ===== */
+        /* ===== ADD-ON SERVICES ===== */
+        .addon-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(192, 82, 40, 0.1);
+            text-align: center;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .addon-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(192, 82, 40, 0.1);
+        }
+        
+        .addon-price {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 15px 0;
+        }
+        
+        .addon-price span {
+            font-size: 0.9rem;
+            color: var(--brown-light);
+            display: block;
+            margin-top: 5px;
+        }
+        
+        /* ===== FORMS ===== */
         .contact-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -480,10 +514,60 @@
             border: 1px solid rgba(192, 82, 40, 0.1);
         }
         
-        .tally-form {
+        /* Formspree Form Styling */
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--brown-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        
+        .form-input {
             width: 100%;
-            border: none;
-            border-radius: 12px;
+            padding: 14px 18px;
+            border: 1px solid rgba(192, 82, 40, 0.2);
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            background-color: var(--white);
+            color: var(--brown-dark);
+            transition: var(--transition);
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(192, 82, 40, 0.1);
+        }
+        
+        .form-input::placeholder {
+            color: var(--brown-light);
+            opacity: 0.7;
+        }
+        
+        .form-message {
+            margin-top: 20px;
+            padding: 12px 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .form-message.success {
+            background-color: rgba(76, 175, 80, 0.1);
+            color: #2e7d32;
+            border: 1px solid rgba(76, 175, 80, 0.2);
+        }
+        
+        .form-message.error {
+            background-color: rgba(244, 67, 54, 0.1);
+            color: #d32f2f;
+            border: 1px solid rgba(244, 67, 54, 0.2);
         }
         
         /* ===== FOOTER ===== */
@@ -549,7 +633,6 @@
         }
         
         /* ===== NEW: SCROLL ENHANCEMENTS ===== */
-        
         .scroll-progress-container {
             position: fixed;
             top: 0;
@@ -657,6 +740,10 @@
                 font-size: 0.9rem;
                 padding: 10px 20px;
             }
+            
+            .nav-links {
+                gap: 25px;
+            }
         }
         
         @media (max-width: 480px) {
@@ -688,6 +775,10 @@
                 width: 45px;
                 height: 45px;
             }
+            
+            .nav-links {
+                gap: 15px;
+            }
         }
         
         /* ===== UTILITY CLASSES ===== */
@@ -706,6 +797,42 @@
         .section-header {
             text-align: center;
             margin-bottom: 60px;
+        }
+        
+        /* Add-on specific styling */
+        .addon-badge {
+            display: inline-block;
+            background: rgba(234, 138, 62, 0.1);
+            color: var(--primary-light);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            border: 1px solid rgba(234, 138, 62, 0.2);
+        }
+        
+        /* Fix for consistent card heights */
+        .package-card .package-header,
+        .service-card h3,
+        .addon-card h3 {
+            min-height: 72px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        /* Ensure consistent button alignment */
+        .package-card a.btn,
+        .service-card .addon-price,
+        .addon-card .addon-price {
+            margin-top: auto;
+        }
+        
+        /* Align section headers properly */
+        .section-header h2 {
+            width: 100%;
+            text-align: center;
         }
     </style>
 </head>
@@ -727,6 +854,7 @@
                 <li><a href="#home">About Me</a></li>
                 <li><a href="#services">Services</a></li>
                 <li><a href="#packages">Packages</a></li>
+                <li><a href="#addons">Add-Ons</a></li>
                 <li><a href="#contact">Contact</a></li>
                 <li><a href="#contact" class="btn btn-primary">Book a Call</a></li>
             </ul>
@@ -747,6 +875,7 @@
             <li><a href="#home">About Me</a></li>
             <li><a href="#services">Services</a></li>
             <li><a href="#packages">Packages</a></li>
+            <li><a href="#addons">Add-Ons</a></li>
             <li><a href="#contact">Contact</a></li>
             <li><a href="#contact" class="btn btn-primary" style="margin-top: 20px; width: 100%;">Book a Call</a></li>
         </ul>
@@ -785,9 +914,9 @@
                 <div class="hero-image-container">
                     <!-- Your Photo -->
                     <img src="mandy-profile.jpg" alt="Mandi Bailey - Virtual Assistant" class="hero-image">
-                    <div style="margin-top: 20px;">
+                    <div style="text-align: center; margin-top: 20px;">
                         <h3 style="color: var(--primary); margin-bottom: 5px;">Mandi Bailey</h3>
-                        <p style="color: var(--brown-light);">Your Trusted Virtual Assistant</p>
+                        <p style="color: var(--brown-light); font-size: 0.95rem;">Your Trusted Virtual Assistant</p>
                     </div>
                 </div>
             </div>
@@ -807,7 +936,9 @@
                     <div class="service-icon">
                         <i class="fas fa-calendar-check"></i>
                     </div>
-                    <h3>Administrative Support</h3>
+                    <div class="package-header">
+                        <h3>Administrative Support</h3>
+                    </div>
                     <p>Let me handle the busywork so you can focus on growth and strategy.</p>
                     <ul>
                         <li><i class="fas fa-check"></i> Appointment scheduling & reminders</li>
@@ -821,7 +952,9 @@
                     <div class="service-icon">
                         <i class="fas fa-keyboard"></i>
                     </div>
-                    <h3>Transcription Services</h3>
+                    <div class="package-header">
+                        <h3>Transcription Services</h3>
+                    </div>
                     <p>Fast, precise, and confidential because your words matter.</p>
                     <ul>
                         <li><i class="fas fa-check"></i> Legal transcription</li>
@@ -835,7 +968,9 @@
                     <div class="service-icon">
                         <i class="fas fa-spell-check"></i>
                     </div>
-                    <h3>Proofreading & Documents</h3>
+                    <div class="package-header">
+                        <h3>Proofreading & Documents</h3>
+                    </div>
                     <p>Polished, professional documents that make you look your best.</p>
                     <ul>
                         <li><i class="fas fa-check"></i> Grammar & clarity check</li>
@@ -860,9 +995,9 @@
                 <div class="package-card">
                     <div class="package-header">
                         <h3>"Just a Little Help"</h3>
-                        <div class="package-price">$300<span>/month</span></div>
-                        <p style="color: var(--brown-light); margin-bottom: 20px;">Up to 10 hours per month</p>
                     </div>
+                    <div class="package-price">$300<span>/month</span></div>
+                    <p style="color: var(--brown-light); margin-bottom: 20px;">Up to 10 hours per month</p>
                     
                     <ul style="list-style: none; margin: 20px 0 30px;">
                         <li style="margin-bottom: 15px; color: var(--brown-light); display: flex; align-items: flex-start;"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px; flex-shrink: 0; margin-top: 3px;"></i> Appointment scheduling</li>
@@ -880,9 +1015,9 @@
                     <div class="package-badge">Most Popular</div>
                     <div class="package-header">
                         <h3>"Keepin' It Organized"</h3>
-                        <div class="package-price">$550<span>/month</span></div>
-                        <p style="color: var(--brown-light); margin-bottom: 20px;">Up to 20 hours per month</p>
                     </div>
+                    <div class="package-price">$550<span>/month</span></div>
+                    <p style="color: var(--brown-light); margin-bottom: 20px;">Up to 20 hours per month</p>
                     
                     <ul style="list-style: none; margin: 20px 0 30px;">
                         <li style="margin-bottom: 15px; color: var(--brown-light); display: flex; align-items: flex-start;"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px; flex-shrink: 0; margin-top: 3px;"></i> Everything in Starter, plus:</li>
@@ -899,9 +1034,9 @@
                 <div class="package-card">
                     <div class="package-header">
                         <h3>"From Chaos to Calm"</h3>
-                        <div class="package-price">$1,000<span>/month</span></div>
-                        <p style="color: var(--brown-light); margin-bottom: 20px;">Up to 40 hours per month</p>
                     </div>
+                    <div class="package-price">$1,000<span>/month</span></div>
+                    <p style="color: var(--brown-light); margin-bottom: 20px;">Up to 40 hours per month</p>
                     
                     <ul style="list-style: none; margin: 20px 0 30px;">
                         <li style="margin-bottom: 15px; color: var(--brown-light); display: flex; align-items: flex-start;"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px; flex-shrink: 0; margin-top: 3px;"></i> Full administrative management</li>
@@ -918,6 +1053,70 @@
         </div>
     </section>
     
+    <!-- Add-On Services Section -->
+    <section id="addons">
+        <div class="container">
+            <div class="section-header">
+                <h2>Add-On Services</h2>
+                <p class="hero-subtitle" style="max-width: 800px; margin: 0 auto;">Enhance your package with these flexible options available with any plan.</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <span class="addon-badge">Available with any package</span>
+                    <div class="package-header">
+                        <h3>Extra Transcription Hours</h3>
+                    </div>
+                    <p>Need more transcription time than your package includes?</p>
+                    <div class="addon-price">$35<span>per hour</span></div>
+                    <p style="font-size: 0.9rem; color: var(--brown-light); margin-top: 10px; margin-bottom: 0;">Additional transcription hours available as needed. Perfect for those busy months!</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <span class="addon-badge">Available with any package</span>
+                    <div class="package-header">
+                        <h3>Weekend or Rush Turnaround</h3>
+                    </div>
+                    <p>Need something done outside regular business hours?</p>
+                    <div class="addon-price">+15%<span>of package price</span></div>
+                    <p style="font-size: 0.9rem; color: var(--brown-light); margin-top: 10px; margin-bottom: 0;">For urgent requests needing weekend or expedited turnaround.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-share-alt"></i>
+                    </div>
+                    <span class="addon-badge">Available with any package</span>
+                    <div class="package-header">
+                        <h3>Social Media Management</h3>
+                    </div>
+                    <p>Consistent social media presence without the hassle.</p>
+                    <div class="addon-price">$75<span>per month</span></div>
+                    <p style="font-size: 0.9rem; color: var(--brown-light); margin-top: 10px; margin-bottom: 0;">Social media posting and reminders to keep your audience engaged.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <span class="addon-badge">Available with any package</span>
+                    <div class="package-header">
+                        <h3>Custom Reports & Templates</h3>
+                    </div>
+                    <p>Tailored documents designed specifically for your business needs.</p>
+                    <div class="addon-price">Starting at $50</div>
+                    <p style="font-size: 0.9rem; color: var(--brown-light); margin-top: 10px; margin-bottom: 0;">Custom reports, templates, or document creation to streamline your workflow.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
     <!-- Contact Section -->
     <section id="contact">
         <div class="container">
@@ -929,7 +1128,7 @@
             <div class="contact-grid">
                 <div class="contact-info">
                     <h3 style="margin-bottom: 20px;">Get in Touch</h3>
-                    <p style="margin-bottom: 30px;">I'd love to hear about your business and how I can help.</p>
+                    <p style="margin-bottom: 30px; color: var(--brown-light);">I'd love to hear about your business and how I can help.</p>
                     
                     <div class="contact-details">
                         <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 25px;">
@@ -968,19 +1167,53 @@
                 </div>
                 
                 <div class="contact-form-container">
-                    <!-- FREE TALLY FORM EMBED -->
-                    <iframe 
-                        src="https://tally.so/r/MeEJkM" 
-                        class="tally-form" 
-                        height="600" 
-                        frameborder="0" 
-                        marginheight="0" 
-                        marginwidth="0"
-                        title="Contact Mandi B. Virtual Assistant">
-                    </iframe>
-                    <p style="text-align: center; margin-top: 15px; color: var(--brown-light); font-size: 0.9rem;">
-                        <i class="fas fa-lock"></i> Your information is secure. Form powered by <a href="https://tally.so" target="_blank" style="color: var(--primary);">Tally</a>.
-                    </p>
+                    <!-- Formspree Contact Form -->
+                    <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID_HERE" method="POST">
+                        <div class="form-group">
+                            <label for="name">Your Name *</label>
+                            <input type="text" id="name" name="name" required class="form-input" placeholder="Your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Your Email *</label>
+                            <input type="email" id="email" name="_replyto" required class="form-input" placeholder="Your email address">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" class="form-input" placeholder="(123) 456-7890">
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Service Interest</label>
+                            <select id="service" name="service" class="form-input">
+                                <option value="" disabled selected>Select a package or service...</option>
+                                <option value="Just a Little Help">Just a Little Help ($300)</option>
+                                <option value="Keepin' It Organized">Keepin' It Organized ($550)</option>
+                                <option value="From Chaos to Calm">From Chaos to Calm ($1000)</option>
+                                <option value="Add-On Service Inquiry">Add-On Service Inquiry</option>
+                                <option value="General Question">General Question</option>
+                                <option value="Custom Package">Custom Package</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Your Message *</label>
+                            <textarea id="message" name="message" rows="5" required class="form-input" placeholder="Tell me about your project and how I can help..."></textarea>
+                        </div>
+                        <!-- Honeypot field for spam filtering (hidden from users) -->
+                        <input type="text" name="_gotcha" style="display: none;">
+                        <!-- Optional: Set email subject -->
+                        <input type="hidden" name="_subject" value="New Contact from Mandi B. Website!">
+                        <!-- Optional: Set redirect after submission -->
+                        <input type="hidden" name="_next" value="#contact">
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                        
+                        <div id="form-message" class="form-message" style="display: none;"></div>
+                        
+                        <p style="text-align: center; margin-top: 15px; color: var(--brown-light); font-size: 0.9rem;">
+                            <i class="fas fa-lock"></i> Your information is secure. Form powered by <a href="https://formspree.io" target="_blank" style="color: var(--primary);">Formspree</a>.
+                        </p>
+                    </form>
                 </div>
             </div>
         </div>
@@ -1012,6 +1245,7 @@
                         <li style="margin-bottom: 12px;"><a href="#home" style="color: var(--brown-light); text-decoration: none; transition: var(--transition);">About Me</a></li>
                         <li style="margin-bottom: 12px;"><a href="#services" style="color: var(--brown-light); text-decoration: none; transition: var(--transition);">Services</a></li>
                         <li style="margin-bottom: 12px;"><a href="#packages" style="color: var(--brown-light); text-decoration: none; transition: var(--transition);">Packages</a></li>
+                        <li style="margin-bottom: 12px;"><a href="#addons" style="color: var(--brown-light); text-decoration: none; transition: var(--transition);">Add-Ons</a></li>
                         <li style="margin-bottom: 12px;"><a href="#contact" style="color: var(--brown-light); text-decoration: none; transition: var(--transition);">Contact</a></li>
                     </ul>
                 </div>
@@ -1155,6 +1389,64 @@
         // Call once on load to set initial active link
         updateActiveNavLink();
         
+        // Form submission handling
+        const contactForm = document.getElementById('contact-form');
+        const formMessage = document.getElementById('form-message');
+        
+        if (contactForm) {
+            contactForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                // Show loading state
+                const submitBtn = contactForm.querySelector('button[type="submit"]');
+                const originalBtnText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+                submitBtn.disabled = true;
+                
+                // Reset message display
+                formMessage.style.display = 'none';
+                formMessage.className = 'form-message';
+                
+                try {
+                    const formData = new FormData(contactForm);
+                    const response = await fetch(contactForm.action, {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+                    
+                    if (response.ok) {
+                        // Success message
+                        formMessage.textContent = 'Thank you! Your message has been sent successfully. I\'ll get back to you soon!';
+                        formMessage.classList.add('success');
+                        formMessage.style.display = 'block';
+                        
+                        // Reset form
+                        contactForm.reset();
+                        
+                        // Scroll to show message
+                        formMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    } else {
+                        // Error message
+                        formMessage.textContent = 'Oops! There was a problem sending your message. Please try again or email me directly.';
+                        formMessage.classList.add('error');
+                        formMessage.style.display = 'block';
+                    }
+                } catch (error) {
+                    // Network error
+                    formMessage.textContent = 'Network error. Please check your connection and try again.';
+                    formMessage.classList.add('error');
+                    formMessage.style.display = 'block';
+                } finally {
+                    // Reset button state
+                    submitBtn.innerHTML = originalBtnText;
+                    submitBtn.disabled = false;
+                }
+            });
+        }
+        
         // Add animation class to cards on scroll
         const observerOptions = {
             threshold: 0.1,
@@ -1187,5 +1479,3 @@
     </script>
 </body>
 </html>
-
-
