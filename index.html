@@ -14,7 +14,7 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- Light Wood Texture for Rustic Vibe (Free, from Unsplash) -->
+    <!-- Light Wood Texture for Rustic Vibe -->
     <link rel="preload" as="image" href="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80">
     
     <style>
@@ -28,7 +28,7 @@
             --brown-light: #A78B6F;  /* Light Brown */
             --white: #FFF;
             --shadow: 0 8px 30px rgba(192, 82, 40, 0.08);
-            --transition: all 0.4s ease;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
         
         * {
@@ -47,7 +47,7 @@
             color: var(--brown-dark);
             line-height: 1.6;
             overflow-x: hidden;
-            background-image: url('https://images.pexels.com/photos/5022309/pexels-photo-5022309.jpeg');
+            background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
             background-size: cover;
             background-attachment: fixed;
             background-blend-mode: overlay;
@@ -100,7 +100,7 @@
             top: 0;
             width: 100%;
             z-index: 1000;
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(255, 255, 255, 0.98);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid rgba(192, 82, 40, 0.1);
             padding: 15px 0;
@@ -114,7 +114,7 @@
         }
         
         .logo-img {
-            height: 50px; /* Adjust based on your logo's proportions */
+            height: 50px;
             width: auto;
         }
         
@@ -152,6 +152,89 @@
             width: 100%;
         }
         
+        .nav-links a.active {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--brown-dark);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+        
+        .mobile-menu-btn:hover {
+            background: rgba(192, 82, 40, 0.1);
+        }
+        
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            padding: 100px 30px 30px;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            border-left: 1px solid rgba(192, 82, 40, 0.1);
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        .mobile-menu-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .mobile-menu-links a {
+            color: var(--brown-dark);
+            text-decoration: none;
+            font-size: 1.2rem;
+            padding: 10px 0;
+            display: block;
+            border-bottom: 1px solid rgba(192, 82, 40, 0.1);
+            transition: var(--transition);
+        }
+        
+        .mobile-menu-links a:hover {
+            color: var(--primary);
+            padding-left: 10px;
+        }
+        
+        .mobile-menu-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: none;
+            border: none;
+            color: var(--brown-dark);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+        
+        .mobile-menu-close:hover {
+            background: rgba(192, 82, 40, 0.1);
+        }
+        
         /* ===== HERO / ABOUT ME ===== */
         .hero {
             min-height: 100vh;
@@ -168,13 +251,6 @@
             align-items: center;
         }
         
-        @media (max-width: 992px) {
-            .hero-grid {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-        }
-        
         .hero-content {
             position: relative;
             z-index: 2;
@@ -186,11 +262,12 @@
             gap: 10px;
             background: rgba(192, 82, 40, 0.1);
             color: var(--primary);
-            padding: 10px 20px;
+            padding: 12px 24px;
             border-radius: 50px;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             margin-bottom: 30px;
             border: 1px solid rgba(192, 82, 40, 0.2);
+            backdrop-filter: blur(5px);
         }
         
         .hero-subtitle {
@@ -207,6 +284,8 @@
             box-shadow: var(--shadow);
             border: 5px solid var(--white);
             transition: var(--transition);
+            display: block;
+            margin: 0 auto;
         }
         
         .hero-image:hover {
@@ -218,6 +297,7 @@
         .btn {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 12px;
             padding: 16px 32px;
             border-radius: 50px;
@@ -228,6 +308,8 @@
             cursor: pointer;
             font-size: 1rem;
             font-family: 'Inter', sans-serif;
+            min-width: 160px;
+            text-align: center;
         }
         
         .btn-primary {
@@ -275,6 +357,9 @@
             transition: var(--transition);
             border: 1px solid rgba(192, 82, 40, 0.1);
             text-align: center;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
         }
         
         .service-card:hover {
@@ -300,10 +385,11 @@
             list-style: none;
             margin-top: 20px;
             text-align: left;
+            flex-grow: 1;
         }
         
         .service-card li {
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             color: var(--brown-light);
             display: flex;
             align-items: flex-start;
@@ -313,6 +399,7 @@
             color: var(--primary);
             margin-right: 10px;
             margin-top: 5px;
+            flex-shrink: 0;
         }
         
         /* ===== PACKAGES ===== */
@@ -331,6 +418,9 @@
             transition: var(--transition);
             position: relative;
             text-align: center;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
         }
         
         .package-card.featured {
@@ -379,13 +469,7 @@
             grid-template-columns: 1fr 1fr;
             gap: 60px;
             margin-top: 50px;
-        }
-        
-        @media (max-width: 992px) {
-            .contact-grid {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
+            align-items: start;
         }
         
         .contact-form-container {
@@ -396,7 +480,6 @@
             border: 1px solid rgba(192, 82, 40, 0.1);
         }
         
-        /* Tally Form Embed Styling */
         .tally-form {
             width: 100%;
             border: none;
@@ -405,7 +488,7 @@
         
         /* ===== FOOTER ===== */
         .footer {
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(255, 255, 255, 0.98);
             padding: 60px 0 30px;
             margin-top: 80px;
             border-top: 1px solid rgba(192, 82, 40, 0.1);
@@ -465,42 +548,114 @@
             font-size: 0.9rem;
         }
         
+        /* ===== NEW: SCROLL ENHANCEMENTS ===== */
+        
+        .scroll-progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: transparent;
+            z-index: 1001;
+        }
+        
+        .scroll-progress-bar {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            z-index: 999;
+        }
+        
+        .back-to-top:hover {
+            background: var(--primary-light);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(192, 82, 40, 0.3);
+        }
+        
         /* ===== RESPONSIVE DESIGN ===== */
         @media (max-width: 992px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
             .footer-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
+            
             .packages-grid,
             .services-grid {
                 grid-template-columns: 1fr;
             }
+            
             .package-card.featured {
                 transform: none;
+                order: -1;
             }
+            
             .package-card.featured:hover {
                 transform: translateY(-10px);
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
             }
         }
         
         @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-            .mobile-menu-btn {
-                display: block;
-            }
             .hero-cta {
                 flex-direction: column;
+                align-items: center;
             }
+            
             .hero-cta .btn {
                 width: 100%;
-                justify-content: center;
+                max-width: 300px;
             }
+            
             .footer-grid {
                 grid-template-columns: 1fr;
+                gap: 30px;
             }
+            
             section {
                 padding: 60px 0;
+            }
+            
+            .hero-badge {
+                font-size: 0.9rem;
+                padding: 10px 20px;
             }
         }
         
@@ -508,23 +663,58 @@
             h1 {
                 font-size: 2.5rem;
             }
+            
             h2 {
                 font-size: 2rem;
             }
+            
             .service-card,
             .package-card,
             .contact-form-container {
                 padding: 30px 20px;
             }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .mobile-menu {
+                width: 100%;
+            }
+            
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+            }
         }
         
         /* ===== UTILITY CLASSES ===== */
-        .text-center { text-align: center; }
-        .mt-4 { margin-top: 40px; }
-        .mb-4 { margin-bottom: 40px; }
+        .text-center { 
+            text-align: center; 
+        }
+        
+        .mt-4 { 
+            margin-top: 40px; 
+        }
+        
+        .mb-4 { 
+            margin-bottom: 40px; 
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
     </style>
 </head>
 <body>
+    <!-- NEW: Scroll Progress Bar -->
+    <div class="scroll-progress-container">
+        <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+    </div>
+    
     <!-- Navigation -->
     <nav class="navbar">
         <div class="container nav-container">
@@ -541,12 +731,26 @@
                 <li><a href="#contact" class="btn btn-primary">Book a Call</a></li>
             </ul>
             
-            <!-- Mobile Menu Button (Hidden by default) -->
-            <button class="mobile-menu-btn" aria-label="Menu" id="mobileMenuBtn" style="display: none;">
+            <!-- Mobile Menu Button -->
+            <button class="mobile-menu-btn" aria-label="Menu" id="mobileMenuBtn">
                 <i class="fas fa-bars"></i>
             </button>
         </div>
     </nav>
+    
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-menu-close" aria-label="Close menu">
+            <i class="fas fa-times"></i>
+        </button>
+        <ul class="mobile-menu-links">
+            <li><a href="#home">About Me</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#packages">Packages</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#contact" class="btn btn-primary" style="margin-top: 20px; width: 100%;">Book a Call</a></li>
+        </ul>
+    </div>
     
     <!-- Hero / About Me Section -->
     <section class="hero" id="home">
@@ -593,8 +797,10 @@
     <!-- Services Section -->
     <section id="services">
         <div class="container">
-            <h2 class="text-center">How I Can Help</h2>
-            <p class="hero-subtitle text-center" style="max-width: 800px; margin: 0 auto 40px;">Professional services designed to give you back your time and focus on what truly matters.</p>
+            <div class="section-header">
+                <h2>How I Can Help</h2>
+                <p class="hero-subtitle" style="max-width: 800px; margin: 0 auto;">Professional services designed to give you back your time and focus on what truly matters.</p>
+            </div>
             
             <div class="services-grid">
                 <div class="service-card">
@@ -645,25 +851,27 @@
     <!-- Packages Section -->
     <section id="packages">
         <div class="container">
-            <h2 class="text-center">Simple, Transparent Packages</h2>
-            <p class="hero-subtitle text-center" style="max-width: 800px; margin: 0 auto 40px;">Choose the level of support that fits your needs. All packages include my signature care and attention to detail.</p>
+            <div class="section-header">
+                <h2>Simple, Transparent Packages</h2>
+                <p class="hero-subtitle" style="max-width: 800px; margin: 0 auto;">Choose the level of support that fits your needs. All packages include my signature care and attention to detail.</p>
+            </div>
             
             <div class="packages-grid">
                 <div class="package-card">
                     <div class="package-header">
                         <h3>"Just a Little Help"</h3>
                         <div class="package-price">$300<span>/month</span></div>
-                        <p style="color: var(--brown-light);">Up to 10 hours per month</p>
+                        <p style="color: var(--brown-light); margin-bottom: 20px;">Up to 10 hours per month</p>
                     </div>
                     
-                    <ul style="list-style: none; margin: 30px 0;">
-                        <li style="margin-bottom: 15px; color: var(--brown-light);"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px;"></i> Appointment scheduling</li>
-                        <li style="margin-bottom: 15px; color: var(--brown-light);"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px;"></i> Basic proofreading (2 hours)</li>
-                        <li style="margin-bottom: 15px; color: var(--brown-light);"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px;"></i> Calendar & inbox management</li>
-                        <li style="color: var(--brown-light);"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px;"></i> Weekly task review</li>
+                    <ul style="list-style: none; margin: 20px 0 30px;">
+                        <li style="margin-bottom: 15px; color: var(--brown-light); display: flex; align-items: flex-start;"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px; flex-shrink: 0; margin-top: 3px;"></i> Appointment scheduling</li>
+                        <li style="margin-bottom: 15px; color: var(--brown-light); display: flex; align-items: flex-start;"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px; flex-shrink: 0; margin-top: 3px;"></i> Basic proofreading (2 hours)</li>
+                        <li style="margin-bottom: 15px; color: var(--brown-light); display: flex; align-items: flex-start;"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px; flex-shrink: 0; margin-top: 3px;"></i> Calendar & inbox management</li>
+                        <li style="color: var(--brown-light); display: flex; align-items: flex-start;"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px; flex-shrink: 0; margin-top: 3px;"></i> Weekly task review</li>
                     </ul>
                     
-                    <a href="#contact" class="btn btn-secondary" style="width: 100%; text-align: center;">
+                    <a href="#contact" class="btn btn-secondary" style="width: 100%; margin-top: auto;">
                         Choose This Plan
                     </a>
                 </div>
@@ -673,17 +881,17 @@
                     <div class="package-header">
                         <h3>"Keepin' It Organized"</h3>
                         <div class="package-price">$550<span>/month</span></div>
-                        <p style="color: var(--brown-light);">Up to 20 hours per month</p>
+                        <p style="color: var(--brown-light); margin-bottom: 20px;">Up to 20 hours per month</p>
                     </div>
                     
-                    <ul style="list-style: none; margin: 30px 0;">
-                        <li style="margin-bottom: 15px; color: var(--brown-light);"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px;"></i> Everything in Starter, plus:</li>
-                        <li style="margin-bottom: 15px; color: var(--brown-light);"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px;"></i> Client communication support</li>
-                        <li style="margin-bottom: 15px; color: var(--brown-light);"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px;"></i> Email organization & follow-ups</li>
-                        <li style="color: var(--brown-light);"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px;"></i> Light transcription support</li>
+                    <ul style="list-style: none; margin: 20px 0 30px;">
+                        <li style="margin-bottom: 15px; color: var(--brown-light); display: flex; align-items: flex-start;"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px; flex-shrink: 0; margin-top: 3px;"></i> Everything in Starter, plus:</li>
+                        <li style="margin-bottom: 15px; color: var(--brown-light); display: flex; align-items: flex-start;"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px; flex-shrink: 0; margin-top: 3px;"></i> Client communication support</li>
+                        <li style="margin-bottom: 15px; color: var(--brown-light); display: flex; align-items: flex-start;"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px; flex-shrink: 0; margin-top: 3px;"></i> Email organization & follow-ups</li>
+                        <li style="color: var(--brown-light); display: flex; align-items: flex-start;"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px; flex-shrink: 0; margin-top: 3px;"></i> Light transcription support</li>
                     </ul>
                     
-                    <a href="#contact" class="btn btn-primary" style="width: 100%; text-align: center;">
+                    <a href="#contact" class="btn btn-primary" style="width: 100%; margin-top: auto;">
                         Choose This Plan
                     </a>
                 </div>
@@ -692,17 +900,17 @@
                     <div class="package-header">
                         <h3>"From Chaos to Calm"</h3>
                         <div class="package-price">$1,000<span>/month</span></div>
-                        <p style="color: var(--brown-light);">Up to 40 hours per month</p>
+                        <p style="color: var(--brown-light); margin-bottom: 20px;">Up to 40 hours per month</p>
                     </div>
                     
-                    <ul style="list-style: none; margin: 30px 0;">
-                        <li style="margin-bottom: 15px; color: var(--brown-light);"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px;"></i> Full administrative management</li>
-                        <li style="margin-bottom: 15px; color: var(--brown-light);"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px;"></i> Transcription services included</li>
-                        <li style="margin-bottom: 15px; color: var(--brown-light);"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px;"></i> Proofreading and document prep</li>
-                        <li style="color: var(--brown-light);"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px;"></i> Next-business-day turnaround</li>
+                    <ul style="list-style: none; margin: 20px 0 30px;">
+                        <li style="margin-bottom: 15px; color: var(--brown-light); display: flex; align-items: flex-start;"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px; flex-shrink: 0; margin-top: 3px;"></i> Full administrative management</li>
+                        <li style="margin-bottom: 15px; color: var(--brown-light); display: flex; align-items: flex-start;"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px; flex-shrink: 0; margin-top: 3px;"></i> Transcription services included</li>
+                        <li style="margin-bottom: 15px; color: var(--brown-light); display: flex; align-items: flex-start;"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px; flex-shrink: 0; margin-top: 3px;"></i> Proofreading and document prep</li>
+                        <li style="color: var(--brown-light); display: flex; align-items: flex-start;"><i class="fas fa-check" style="color: var(--primary); margin-right: 10px; flex-shrink: 0; margin-top: 3px;"></i> Next-business-day turnaround</li>
                     </ul>
                     
-                    <a href="#contact" class="btn btn-secondary" style="width: 100%; text-align: center;">
+                    <a href="#contact" class="btn btn-secondary" style="width: 100%; margin-top: auto;">
                         Choose This Plan
                     </a>
                 </div>
@@ -713,17 +921,19 @@
     <!-- Contact Section -->
     <section id="contact">
         <div class="container">
-            <h2 class="text-center">Let's Find Your Calm</h2>
-            <p class="hero-subtitle text-center" style="max-width: 800px; margin: 0 auto 40px;">Ready to reclaim your time? Get in touch to schedule a free consultation.</p>
+            <div class="section-header">
+                <h2>Let's Find Your Calm</h2>
+                <p class="hero-subtitle" style="max-width: 800px; margin: 0 auto;">Ready to reclaim your time? Get in touch to schedule a free consultation.</p>
+            </div>
             
             <div class="contact-grid">
                 <div class="contact-info">
-                    <h3>Get in Touch</h3>
+                    <h3 style="margin-bottom: 20px;">Get in Touch</h3>
                     <p style="margin-bottom: 30px;">I'd love to hear about your business and how I can help.</p>
                     
                     <div class="contact-details">
                         <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 25px;">
-                            <div style="width: 50px; height: 50px; background: rgba(192, 82, 40, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <div style="width: 50px; height: 50px; background: rgba(192, 82, 40, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                                 <i class="fas fa-phone-alt" style="color: var(--primary);"></i>
                             </div>
                             <div>
@@ -733,7 +943,7 @@
                         </div>
                         
                         <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 40px;">
-                            <div style="width: 50px; height: 50px; background: rgba(192, 82, 40, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <div style="width: 50px; height: 50px; background: rgba(192, 82, 40, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                                 <i class="fas fa-envelope" style="color: var(--primary);"></i>
                             </div>
                             <div>
@@ -743,7 +953,7 @@
                         </div>
                     </div>
                     
-                    <h3>Follow Along</h3>
+                    <h3 style="margin-bottom: 20px;">Follow Along</h3>
                     <div class="social-links">
                         <a href="https://www.facebook.com/profile.php?id=61582084423003" class="social-link" aria-label="Facebook" target="_blank" rel="noopener">
                             <i class="fab fa-facebook-f"></i>
@@ -752,7 +962,6 @@
                             <i class="fab fa-instagram"></i>
                         </a>
                         <a href="https://www.linkedin.com/in/countrycharmva/" class="social-link" aria-label="LinkedIn">
-
                             <i class="fab fa-linkedin-in"></i>
                         </a>
                     </div>
@@ -791,36 +1000,41 @@
                         <a href="https://www.instagram.com/chiccamo87/" class="social-link" aria-label="Instagram" target="_blank" rel="noopener">
                             <i class="fab fa-instagram"></i>
                         </a>
-                        <a href="#" class="social-link" aria-label="LinkedIn">
+                        <a href="https://www.linkedin.com/in/countrycharmva/" class="social-link" aria-label="LinkedIn">
                             <i class="fab fa-linkedin-in"></i>
                         </a>
                     </div>
                 </div>
                 
                 <div class="footer-links">
-                    <h4>Quick Links</h4>
+                    <h4 style="margin-bottom: 20px;">Quick Links</h4>
                     <ul style="list-style: none;">
-                        <li><a href="#home" style="color: var(--brown-light); text-decoration: none;">About Me</a></li>
-                        <li><a href="#services" style="color: var(--brown-light); text-decoration: none;">Services</a></li>
-                        <li><a href="#packages" style="color: var(--brown-light); text-decoration: none;">Packages</a></li>
-                        <li><a href="#contact" style="color: var(--brown-light); text-decoration: none;">Contact</a></li>
+                        <li style="margin-bottom: 12px;"><a href="#home" style="color: var(--brown-light); text-decoration: none; transition: var(--transition);">About Me</a></li>
+                        <li style="margin-bottom: 12px;"><a href="#services" style="color: var(--brown-light); text-decoration: none; transition: var(--transition);">Services</a></li>
+                        <li style="margin-bottom: 12px;"><a href="#packages" style="color: var(--brown-light); text-decoration: none; transition: var(--transition);">Packages</a></li>
+                        <li style="margin-bottom: 12px;"><a href="#contact" style="color: var(--brown-light); text-decoration: none; transition: var(--transition);">Contact</a></li>
                     </ul>
                 </div>
                 
                 <div class="footer-contact">
-                    <h4>Contact</h4>
-                    <p><i class="fas fa-phone-alt" style="color: var(--primary); margin-right: 10px;"></i> (817) 584-4247</p>
-                    <p><i class="fas fa-envelope" style="color: var(--primary); margin-right: 10px;"></i> bailey.mt87@gmail.com</p>
-                    <p><i class="fas fa-map-marker-alt" style="color: var(--primary); margin-right: 10px;"></i> Alvarado, Texas</p>
+                    <h4 style="margin-bottom: 20px;">Contact</h4>
+                    <p style="margin-bottom: 15px; display: flex; align-items: flex-start; gap: 10px;"><i class="fas fa-phone-alt" style="color: var(--primary); flex-shrink: 0; margin-top: 3px;"></i> (817) 584-4247</p>
+                    <p style="margin-bottom: 15px; display: flex; align-items: flex-start; gap: 10px;"><i class="fas fa-envelope" style="color: var(--primary); flex-shrink: 0; margin-top: 3px;"></i> bailey.mt87@gmail.com</p>
+                    <p style="display: flex; align-items: flex-start; gap: 10px;"><i class="fas fa-map-marker-alt" style="color: var(--primary); flex-shrink: 0; margin-top: 3px;"></i> Alvarado, Texas</p>
                 </div>
             </div>
             
             <div class="footer-bottom">
                 <p>&copy; <span id="currentYear"></span> Mandi B. Virtual Assistant. All rights reserved.</p>
-                <p style="margin-top: 10px;"></p>
+                <p style="margin-top: 10px; font-size: 0.8rem;">Website designed with care to reflect the heart behind the business.</p>
             </div>
         </div>
     </footer>
+    
+    <!-- NEW: Back to Top Button -->
+    <button id="backToTopBtn" class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
     
     <!-- JavaScript -->
     <script>
@@ -839,13 +1053,137 @@
                         top: targetElement.offsetTop - 100,
                         behavior: 'smooth'
                     });
+                    
+                    // Close mobile menu if open
+                    mobileMenu.classList.remove('active');
+                    document.body.style.overflow = '';
                 }
             });
         });
         
-        // Simple form success message (for demonstration)
-        // In a real Tally form, success redirects are handled within Tally's settings.
-        console.log('Form is hosted externally via Tally. Manage submissions at tally.so.');
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuClose = document.querySelector('.mobile-menu-close');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        mobileMenuClose.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.mobile-menu-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+        
+        // ===== SCROLL ENHANCEMENT FUNCTIONS =====
+        
+        // 1. Scroll Progress Bar
+        window.addEventListener('scroll', function() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('scrollProgressBar').style.width = scrolled + '%';
+        });
+        
+        // 2. Active Navigation Link on Scroll
+        function updateActiveNavLink() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            const mobileNavLinks = document.querySelectorAll('.mobile-menu-links a');
+            
+            let currentSection = '';
+            const scrollPosition = window.scrollY + 100;
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            // Update desktop nav
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                const href = link.getAttribute('href');
+                if (href === `#${currentSection}`) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Update mobile nav
+            mobileNavLinks.forEach(link => {
+                link.classList.remove('active');
+                const href = link.getAttribute('href');
+                if (href === `#${currentSection}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+        
+        // 3. Back to Top Button
+        const backToTopButton = document.getElementById('backToTopBtn');
+        
+        window.addEventListener('scroll', function() {
+            // Show/Hide Back to Top Button
+            if (window.scrollY > 500) {
+                backToTopButton.style.display = 'flex';
+            } else {
+                backToTopButton.style.display = 'none';
+            }
+            
+            // Update active nav link
+            updateActiveNavLink();
+        });
+        
+        backToTopButton.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Call once on load to set initial active link
+        updateActiveNavLink();
+        
+        // Add animation class to cards on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all service and package cards
+        document.querySelectorAll('.service-card, .package-card').forEach(card => {
+            observer.observe(card);
+        });
+        
+        // Add a simple animation to hero content
+        window.addEventListener('load', () => {
+            document.querySelector('.hero-content').style.opacity = '1';
+            document.querySelector('.hero-content').style.transform = 'translateY(0)';
+        });
+        
+        // Initial styles for hero content animation
+        document.querySelector('.hero-content').style.opacity = '0';
+        document.querySelector('.hero-content').style.transform = 'translateY(20px)';
+        document.querySelector('.hero-content').style.transition = 'opacity 0.8s ease, transform 0.8s ease';
     </script>
 </body>
 </html>
